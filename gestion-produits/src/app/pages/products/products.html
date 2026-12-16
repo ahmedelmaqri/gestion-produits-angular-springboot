@@ -1,0 +1,36 @@
+<h2>Gestion des produits</h2>
+
+@if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+}
+
+<div class="form">
+  <input type="text" placeholder="Nom du produit" [(ngModel)]="newProduct.name" name="name">
+  <input type="number" placeholder="Prix" [(ngModel)]="newProduct.price" name="price" min="0">
+  <button (click)="addProduct()">Ajouter</button>
+</div>
+
+@if (loading()) {
+  <p>Chargement…</p>
+}
+
+<ul>
+  @for (product of products(); track product.id) {
+    <li>
+      @if (editingId() === product.id) {
+        <input type="text" [(ngModel)]="editProduct.name" name="editName">
+        <input type="number" [(ngModel)]="editProduct.price" name="editPrice" min="0">
+        <button (click)="saveEdit()">Enregistrer</button>
+        <button (click)="cancelEdit()">Annuler</button>
+      } @else {
+        <span class="label">{{ product.name }} — {{ product.price }} DH</span>
+        <button (click)="startEdit(product)">Modifier</button>
+        <button class="danger" (click)="deleteProduct(product.id)">Supprimer</button>
+      }
+    </li>
+  } @empty {
+    @if (!loading()) {
+      <li>Aucun produit.</li>
+    }
+  }
+</ul>

@@ -1,0 +1,17 @@
+# Projet de test hors TP
+mon-app/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# Maven / Java
+target/
+*.class
+
+# IDE / OS
+.idea/
+*.iml
+Thumbs.db
+.DS_Store
